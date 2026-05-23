@@ -1,0 +1,274 @@
+﻿add_namespace = ukr_split_ns
+
+# ==========================================
+# 1. ІВЕНТ ДЛЯ СРСР (Звільнення України)
+# ==========================================
+country_event = {
+    id = ukr_split_ns.1
+    title = "Майбутнє України"
+    desc = "Українська РСР вимагає більшої автономії або повної незалежності. Напруга зростає, і нам потрібно прийняти рішення."
+    picture = GFX_report_event_soviet_tanks
+
+    fire_only_once = yes
+
+    trigger = {
+        tag = SOV                                     
+        date < 1936.01.05             
+    }
+
+    mean_time_to_happen = { days = 2 }
+
+    option = {
+        name = "Надати Україні повну незалежність"
+        
+        # Передаємо регіони великій Україні
+        202 = { add_core_of = UKR transfer_state_to = UKR } # Київ
+        193 = { add_core_of = UKR transfer_state_to = UKR } # Чернігів
+        201 = { add_core_of = UKR transfer_state_to = UKR } # Житомир
+        194 = { add_core_of = UKR transfer_state_to = UKR } # Кам'янець-Подільський
+        221 = { add_core_of = UKR transfer_state_to = UKR } # Харків
+        228 = { add_core_of = UKR transfer_state_to = UKR } # Ворошиловград
+        225 = { add_core_of = UKR transfer_state_to = UKR } # Суми
+        259 = { add_core_of = UKR transfer_state_to = UKR } # Полтава
+        227 = { add_core_of = UKR transfer_state_to = UKR } # Сталіно
+        226 = { add_core_of = UKR transfer_state_to = UKR } # Дніпропетровськ
+        200 = { add_core_of = UKR transfer_state_to = UKR } # Запоріжжя
+        192 = { add_core_of = UKR transfer_state_to = UKR } # Одеса
+        834 = { add_core_of = UKR transfer_state_to = UKR } # Балта
+        198 = { add_core_of = UKR transfer_state_to = UKR } # Вінниця
+        199 = { add_core_of = UKR transfer_state_to = UKR } # Кропивницький
+        203 = { add_core_of = UKR transfer_state_to = UKR } # Черкаси
+        137 = { add_core_of = UKR transfer_state_to = UKR } # Крим
+        196 = { add_core_of = UKR transfer_state_to = UKR } # Херсон
+        197 = { add_core_of = UKR transfer_state_to = UKR } # Миколаїв
+        
+        # Запускаємо івент розколу для України через 5 днів
+        UKR = { country_event = { id = ukr_split_ns.2 days = 5 } }
+    }
+
+    option = {
+        name = "Україна залишиться у складі СРСР!"
+        custom_effect_tooltip = "Ми придушуємо вимоги про незалежність."
+        add_political_power = -50
+        add_stability = -0.05
+    }
+}
+
+# ==========================================
+# 2. ІВЕНТ ДЛЯ УКРАЇНИ (Сторінка 1)
+# ==========================================
+country_event = {
+    id = ukr_split_ns.2
+    title = "Повний колапс владі! (Сторінка 1)"
+    desc = "Нестабільність у державі досягла критичної межі. Регіони відмовляються підкорятися Києву. Оберіть свій шлях."
+    picture = GFX_report_event_civil_war
+
+    is_triggered_only = yes 
+
+    # --- КНОПКА ПЕРЕХОДУ НА СТОРІНКУ 2 ---
+    option = {
+        name = "Наступна сторінка ->"
+        ai_chance = { factor = 0 }
+        hidden_effect = {
+            country_event = { id = ukr_split_ns.3 hours = 1 }
+        }
+    }
+
+    # --- КИЇВ ---
+    option = {
+        name = "Грати за Київ"
+        ai_chance = { factor = 20 }
+        custom_effect_tooltip = "Ми беремо під контроль столицю."
+
+        202 = { remove_core_of = UKR add_core_of = KYI transfer_state_to = KYI } 
+        193 = { remove_core_of = UKR add_core_of = KYI transfer_state_to = KYI } 
+        201 = { remove_core_of = UKR add_core_of = KYI transfer_state_to = KYI }
+        194 = { remove_core_of = UKR add_core_of = KYI transfer_state_to = KYI } 
+        221 = { remove_core_of = UKR add_core_of = UKH transfer_state_to = UKH } 
+        228 = { remove_core_of = UKR add_core_of = UKH transfer_state_to = UKH } 
+        225 = { remove_core_of = UKR add_core_of = UKH transfer_state_to = UKH } 
+        259 = { remove_core_of = UKR add_core_of = UKH transfer_state_to = UKH } 
+        227 = { remove_core_of = UKR add_core_of = UDN transfer_state_to = UDN } 
+        226 = { remove_core_of = UKR add_core_of = UDN transfer_state_to = UDN } 
+        200 = { remove_core_of = UKR add_core_of = UDN transfer_state_to = UDN } 
+        192 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        834 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        198 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        199 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        203 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        137 = { remove_core_of = UKR add_core_of = UCR transfer_state_to = UCR } 
+        196 = { remove_core_of = UKR add_core_of = UCR transfer_state_to = UCR } 
+        197 = { remove_core_of = UKR add_core_of = UCR transfer_state_to = UCR } 
+
+        # Видаємо дебафи всім щойно створеним республікам
+        KYI = { add_ideas = { kyiv_shattered_economy kyiv_political_chaos kyiv_ruined_army } }
+
+
+        change_tag_to = KYI
+    }
+
+    # --- ХАРКІВ ---
+    option = {
+        name = "Грати за Харків"
+        ai_chance = { factor = 20 }
+        custom_effect_tooltip = "Ми беремо під контроль Схід."
+
+        202 = { remove_core_of = UKR add_core_of = KYI transfer_state_to = KYI } 
+        193 = { remove_core_of = UKR add_core_of = KYI transfer_state_to = KYI } 
+        201 = { remove_core_of = UKR add_core_of = KYI transfer_state_to = KYI }
+        194 = { remove_core_of = UKR add_core_of = KYI transfer_state_to = KYI } 
+        221 = { remove_core_of = UKR add_core_of = UKH transfer_state_to = UKH } 
+        228 = { remove_core_of = UKR add_core_of = UKH transfer_state_to = UKH } 
+        225 = { remove_core_of = UKR add_core_of = UKH transfer_state_to = UKH } 
+        259 = { remove_core_of = UKR add_core_of = UKH transfer_state_to = UKH } 
+        227 = { remove_core_of = UKR add_core_of = UDN transfer_state_to = UDN } 
+        226 = { remove_core_of = UKR add_core_of = UDN transfer_state_to = UDN } 
+        200 = { remove_core_of = UKR add_core_of = UDN transfer_state_to = UDN } 
+        192 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        834 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        198 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        199 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        203 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        137 = { remove_core_of = UKR add_core_of = UCR transfer_state_to = UCR } 
+        196 = { remove_core_of = UKR add_core_of = UCR transfer_state_to = UCR } 
+        197 = { remove_core_of = UKR add_core_of = UCR transfer_state_to = UCR } 
+
+
+        UKH = { add_ideas = { kyiv_shattered_economy kyiv_political_chaos kyiv_ruined_army } }
+
+
+        change_tag_to = UKH
+    }
+
+    # --- ДОНЕЦЬК ---
+    option = {
+        name = "Грати за Донецьк"
+        ai_chance = { factor = 20 }
+        custom_effect_tooltip = "Ми беремо під контроль Донбас."
+
+        202 = { remove_core_of = UKR add_core_of = KYI transfer_state_to = KYI } 
+        193 = { remove_core_of = UKR add_core_of = KYI transfer_state_to = KYI } 
+        201 = { remove_core_of = UKR add_core_of = KYI transfer_state_to = KYI }
+        194 = { remove_core_of = UKR add_core_of = KYI transfer_state_to = KYI } 
+        221 = { remove_core_of = UKR add_core_of = UKH transfer_state_to = UKH } 
+        228 = { remove_core_of = UKR add_core_of = UKH transfer_state_to = UKH } 
+        225 = { remove_core_of = UKR add_core_of = UKH transfer_state_to = UKH } 
+        259 = { remove_core_of = UKR add_core_of = UKH transfer_state_to = UKH } 
+        227 = { remove_core_of = UKR add_core_of = UDN transfer_state_to = UDN } 
+        226 = { remove_core_of = UKR add_core_of = UDN transfer_state_to = UDN } 
+        200 = { remove_core_of = UKR add_core_of = UDN transfer_state_to = UDN } 
+        192 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        834 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        198 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        199 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        203 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        137 = { remove_core_of = UKR add_core_of = UCR transfer_state_to = UCR } 
+        196 = { remove_core_of = UKR add_core_of = UCR transfer_state_to = UCR } 
+        197 = { remove_core_of = UKR add_core_of = UCR transfer_state_to = UCR } 
+
+
+        UDN = { add_ideas = { kyiv_shattered_economy kyiv_political_chaos kyiv_ruined_army } }
+
+
+        change_tag_to = UDN
+    }
+
+    # --- ОДЕСА ---
+    option = {
+        name = "Грати за Одесу"
+        ai_chance = { factor = 20 }
+        custom_effect_tooltip = "Ми беремо під контроль Південь."
+
+        202 = { remove_core_of = UKR add_core_of = KYI transfer_state_to = KYI } 
+        193 = { remove_core_of = UKR add_core_of = KYI transfer_state_to = KYI } 
+        201 = { remove_core_of = UKR add_core_of = KYI transfer_state_to = KYI }
+        194 = { remove_core_of = UKR add_core_of = KYI transfer_state_to = KYI } 
+        221 = { remove_core_of = UKR add_core_of = UKH transfer_state_to = UKH } 
+        228 = { remove_core_of = UKR add_core_of = UKH transfer_state_to = UKH } 
+        225 = { remove_core_of = UKR add_core_of = UKH transfer_state_to = UKH } 
+        259 = { remove_core_of = UKR add_core_of = UKH transfer_state_to = UKH } 
+        227 = { remove_core_of = UKR add_core_of = UDN transfer_state_to = UDN } 
+        226 = { remove_core_of = UKR add_core_of = UDN transfer_state_to = UDN } 
+        200 = { remove_core_of = UKR add_core_of = UDN transfer_state_to = UDN } 
+        192 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        834 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        198 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        199 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        203 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        137 = { remove_core_of = UKR add_core_of = UCR transfer_state_to = UCR } 
+        196 = { remove_core_of = UKR add_core_of = UCR transfer_state_to = UCR } 
+        197 = { remove_core_of = UKR add_core_of = UCR transfer_state_to = UCR } 
+
+
+        ODE = { add_ideas = { kyiv_shattered_economy kyiv_political_chaos kyiv_ruined_army } }
+
+
+        change_tag_to = ODE
+    }
+}
+
+# ==========================================
+# 3. ІВЕНТ ДЛЯ УКРАЇНИ (Сторінка 2)
+# ==========================================
+country_event = {
+    id = ukr_split_ns.3
+    title = "Повний колапс влади! (Сторінка 2)"
+    desc = "Нестабільність у державі досягла критичної межі. Оберіть свій шлях."
+    picture = GFX_report_event_civil_war
+
+    is_triggered_only = yes 
+
+    # --- КНОПКА ПОВЕРНЕННЯ ---
+    option = {
+        name = "<- Попередня сторінка"
+        ai_chance = { factor = 0 }
+        hidden_effect = {
+            country_event = { id = ukr_split_ns.2 hours = 1 }
+        }
+    }
+
+    # --- КРИМ ---
+    option = {
+        name = "Грати за Крим"
+        ai_chance = { factor = 20 }
+        custom_effect_tooltip = "Ми беремо під контроль півострів."
+
+        202 = { remove_core_of = UKR add_core_of = KYI transfer_state_to = KYI } 
+        193 = { remove_core_of = UKR add_core_of = KYI transfer_state_to = KYI } 
+        201 = { remove_core_of = UKR add_core_of = KYI transfer_state_to = KYI }
+        194 = { remove_core_of = UKR add_core_of = KYI transfer_state_to = KYI } 
+        221 = { remove_core_of = UKR add_core_of = UKH transfer_state_to = UKH } 
+        228 = { remove_core_of = UKR add_core_of = UKH transfer_state_to = UKH } 
+        225 = { remove_core_of = UKR add_core_of = UKH transfer_state_to = UKH } 
+        259 = { remove_core_of = UKR add_core_of = UKH transfer_state_to = UKH } 
+        227 = { remove_core_of = UKR add_core_of = UDN transfer_state_to = UDN } 
+        226 = { remove_core_of = UKR add_core_of = UDN transfer_state_to = UDN } 
+        200 = { remove_core_of = UKR add_core_of = UDN transfer_state_to = UDN } 
+        192 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        834 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        198 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        199 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        203 = { remove_core_of = UKR add_core_of = ODE transfer_state_to = ODE } 
+        137 = { remove_core_of = UKR add_core_of = UCR transfer_state_to = UCR } 
+        196 = { remove_core_of = UKR add_core_of = UCR transfer_state_to = UCR } 
+        197 = { remove_core_of = UKR add_core_of = UCR transfer_state_to = UCR } 
+
+
+        UCR = { add_ideas = { kyiv_shattered_economy kyiv_political_chaos kyiv_ruined_army } }
+
+        change_tag_to = UCR
+    }
+
+    # --- ЗБЕРЕГТИ УКРАЇНУ ---
+    option = {
+        name = "Залишитись Україною (Придушити сепаратизм)"
+        ai_chance = { factor = 10 } 
+        custom_effect_tooltip = "Україна зберігає свої кордони, але платить за це велику ціну."
+        
+        add_political_power = -150
+        add_stability = -0.30
+        
+        # Для самої України ми залишаємо дух хаосу
+        add_ideas = post_collapse_chaos
+    }
+}

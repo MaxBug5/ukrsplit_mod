@@ -1,0 +1,1090 @@
+﻿focus_tree = {
+    id = kharkiv_exclusive_tree
+
+    country = {
+        factor = 0
+        modifier = {
+            add = 10
+            tag = UKH
+        }
+    }
+
+    default = no
+
+# =====================================================
+# 1. CENTRAL AUTHORITY
+# =====================================================
+
+    focus = {
+        id = UKH_industrial_directorate
+        icon = GFX_goal_continuous_suppression
+        x = 60
+        y = 0
+        cost = 10
+
+        # Тепер фокус можна взяти зі старту без перевірок наявності дебафу
+        available = { always = yes }
+
+        completion_reward = {
+            remove_ideas = post_collapse_chaos
+            add_political_power = 160
+            add_stability = 0.13
+            add_war_support = 0.03
+        }
+    }
+
+    focus = {
+        id = UKH_restore_order
+        icon = GFX_goal_generic_political_reform
+        prerequisite = { focus = UKH_industrial_directorate }
+        x = 59
+        y = 1
+        cost = 10
+
+        completion_reward = {
+            add_stability = 0.09
+            add_war_support = 0.07
+            add_political_power = 110
+        }
+    }
+
+    focus = {
+        id = UKH_factory_militias
+        icon = GFX_goal_generic_allies_build_infantry
+        prerequisite = { focus = UKH_restore_order }
+        x = 58
+        y = 2
+        cost = 10
+
+        completion_reward = {
+            add_manpower = 120000
+            army_experience = 30
+            add_stability = 0.04
+        }
+    }
+
+    focus = {
+        id = UKH_economic_stabilization
+        icon = GFX_goal_generic_construct_civ_factory
+        prerequisite = { focus = UKH_restore_order }
+        x = 57
+        y = 3
+        cost = 12
+
+        completion_reward = {
+            remove_ideas = economic_ruin
+            add_stability = 0.11
+            add_political_power = 95
+        }
+    }
+
+    focus = {
+        id = UKH_derzhprom_center
+        icon = GFX_goal_generic_political_pressure
+        prerequisite = { focus = UKH_economic_stabilization }
+        x = 57
+        y = 4
+        cost = 10
+
+        completion_reward = {
+            add_stability = 0.08
+            add_political_power = 75
+        }
+    }
+
+    focus = {
+        id = UKH_state_propaganda
+        icon = GFX_goal_generic_political_pressure
+        prerequisite = { focus = UKH_derzhprom_center }
+        x = 56
+        y = 5
+        cost = 10
+
+        completion_reward = {
+            add_war_support = 0.08
+            add_stability = 0.03
+        }
+    }
+
+    focus = {
+        id = UKH_total_labor_mobilization
+        icon = GFX_goal_generic_production
+        prerequisite = { focus = UKH_state_propaganda }
+        x = 56
+        y = 6
+        cost = 12
+
+        completion_reward = {
+            add_political_power = 50
+            add_war_support = 0.05
+        }
+    }
+
+    focus = {
+        id = UKH_military_reform
+        icon = GFX_goal_generic_army_doctrines
+        prerequisite = { focus = UKH_restore_order }
+        x = 61
+        y = 3
+        cost = 12
+
+        completion_reward = {
+            remove_ideas = disorganized_military
+            army_experience = 75
+            add_war_support = 0.09
+        }
+    }
+
+    focus = {
+        id = UKH_emergency_powers
+        icon = GFX_goal_generic_political_pressure
+        prerequisite = { focus = UKH_restore_order }
+        x = 60
+        y = 4
+        cost = 12
+
+        completion_reward = {
+            add_political_power = 160
+            add_war_support = 0.08
+            add_stability = 0.05
+        }
+    }
+
+    focus = {
+        id = UKH_internal_security
+        icon = GFX_goal_generic_intelligence_exchange
+        prerequisite = { focus = UKH_emergency_powers }
+        x = 59
+        y = 5
+        cost = 10
+
+        completion_reward = {
+            add_political_power = 80
+            add_stability = 0.06
+        }
+    }
+
+    focus = {
+        id = UKH_harvest_of_order
+        icon = GFX_goal_generic_national_unity
+        prerequisite = { focus = UKH_internal_security }
+        x = 60
+        y = 6
+        cost = 14
+
+        completion_reward = {
+            add_stability = 0.10
+            add_political_power = 120
+        }
+    }
+
+# =====================================================
+# 2. KHARKIV INDUSTRIAL MACHINE
+# =====================================================
+
+    focus = {
+        id = UKH_rebuild_htz
+        icon = GFX_goal_generic_construct_civilian
+        prerequisite = { focus = UKH_industrial_directorate }
+        x = 66
+        y = 1
+        cost = 10
+
+        completion_reward = {
+            221 = {
+                add_extra_state_shared_building_slots = 7
+                add_building_construction = { type = industrial_complex level = 4 instant_build = yes }
+            }
+        }
+    }
+
+    focus = {
+        id = UKH_dnipro_hydroelectric
+        icon = GFX_goal_generic_construct_civilian
+        prerequisite = { focus = UKH_industrial_directorate }
+        x = 63
+        y = 1
+        cost = 12
+
+        completion_reward = {
+            add_stability = 0.05
+            add_political_power = 40
+        }
+    }
+
+    focus = {
+        id = UKH_kryvyi_rih_ore
+        icon = GFX_goal_generic_production
+        prerequisite = { focus = UKH_dnipro_hydroelectric }
+        x = 63
+        y = 2
+        cost = 12
+
+        completion_reward = {
+            221 = { add_resource = { type = steel amount = 15 } }
+        }
+    }
+
+    focus = {
+        id = UKH_synthetic_rubber_plant
+        icon = GFX_goal_generic_chemicals
+        prerequisite = { focus = UKH_kryvyi_rih_ore }
+        x = 63
+        y = 3
+        cost = 12
+
+        completion_reward = {
+            221 = { add_resource = { type = rubber amount = 10 } }
+        }
+    }
+
+    focus = {
+        id = UKH_malyshev_tank_lines
+        icon = GFX_goal_generic_build_tank
+        prerequisite = { focus = UKH_rebuild_htz }
+        x = 65
+        y = 2
+        cost = 12
+
+        completion_reward = {
+            221 = { add_building_construction = { type = arms_factory level = 5 instant_build = yes } }
+            add_tech_bonus = { name = armor_bonus bonus = 0.85 uses = 2 technology = interwar_tank_chassis }
+        }
+    }
+
+    focus = {
+        id = UKH_expand_steelworks
+        icon = GFX_goal_generic_production
+        prerequisite = { focus = UKH_rebuild_htz }
+        x = 67
+        y = 2
+        cost = 12
+
+        completion_reward = {
+            221 = { add_resource = { type = steel amount = 20 } }
+            225 = { add_resource = { type = steel amount = 12 } }
+        }
+    }
+
+    focus = {
+        id = UKH_eastern_railway_network
+        icon = GFX_goal_generic_construct_infrastructure
+        prerequisite = { focus = UKH_expand_steelworks }
+        x = 67
+        y = 3
+        cost = 12
+
+        completion_reward = {
+            221 = { add_building_construction = { type = infrastructure level = 5 instant_build = yes } }
+            225 = { add_building_construction = { type = infrastructure level = 3 instant_build = yes } }
+        }
+    }
+
+    focus = {
+        id = UKH_tractor_to_tank_conversion
+        icon = GFX_goal_generic_army_tanks
+        prerequisite = { focus = UKH_malyshev_tank_lines }
+        x = 64
+        y = 3
+        cost = 12
+
+        completion_reward = {
+            add_war_support = 0.07
+            army_experience = 40
+        }
+    }
+
+    focus = {
+        id = UKH_five_year_plan_harkiv
+        icon = GFX_goal_generic_construct_civ_factory
+        prerequisite = { focus = UKH_expand_steelworks }
+        x = 68
+        y = 4
+        cost = 14
+
+        completion_reward = {
+            add_tech_bonus = { name = industry_bonus bonus = 0.70 uses = 2 technology = concentrated_industry1 }
+            add_political_power = 110
+        }
+    }
+
+    focus = {
+        id = UKH_heavy_machinery
+        icon = GFX_goal_generic_construct_civ_factory
+        prerequisite = { focus = UKH_five_year_plan_harkiv }
+        x = 67
+        y = 5
+        cost = 14
+
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.8 uses = 2 technology = construction1 }
+            221 = { add_building_construction = { type = industrial_complex level = 4 instant_build = yes } }
+        }
+    }
+
+    focus = {
+        id = UKH_chemical_industry_harkiv
+        icon = GFX_goal_generic_chemicals
+        prerequisite = { focus = UKH_five_year_plan_harkiv }
+        x = 69
+        y = 5
+        cost = 14
+
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.7 uses = 2 technology = concentrated_industry2 }
+        }
+    }
+
+    focus = {
+        id = UKH_electric_power_grid
+        icon = GFX_goal_generic_construct_civilian
+        prerequisite = { focus = UKH_heavy_machinery }
+        x = 68
+        y = 6
+        cost = 12
+
+        completion_reward = {
+            221 = { add_building_construction = { type = infrastructure level = 3 instant_build = yes } }
+        }
+    }
+
+    focus = {
+        id = UKH_arsenal_of_the_east
+        icon = GFX_goal_generic_construct_military
+        prerequisite = { focus = UKH_eastern_railway_network focus = UKH_tractor_to_tank_conversion }
+        x = 65
+        y = 4
+        cost = 16
+
+        completion_reward = {
+            221 = { add_building_construction = { type = arms_factory level = 6 instant_build = yes } }
+            add_stability = 0.08
+        }
+    }
+
+    focus = {
+        id = UKH_underground_silos
+        icon = GFX_goal_generic_construct_military
+        prerequisite = { focus = UKH_arsenal_of_the_east }
+        x = 65
+        y = 5
+        cost = 14
+
+        completion_reward = {
+            add_stability = 0.05
+            add_war_support = 0.05
+        }
+    }
+
+# =====================================================
+# 3. SCIENCE AND TECHNOLOGY
+# =====================================================
+
+    focus = {
+        id = UKH_polytechnic_revival
+        icon = GFX_goal_generic_scientific_exchange
+        prerequisite = { focus = UKH_rebuild_htz }
+        x = 72
+        y = 2
+        cost = 12
+
+        completion_reward = { add_research_slot = 1 add_political_power = 80 }
+    }
+
+    focus = {
+        id = UKH_design_bureaus
+        icon = GFX_goal_generic_scientific_exchange
+        prerequisite = { focus = UKH_polytechnic_revival }
+        x = 71
+        y = 3
+        cost = 12
+
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.85 uses = 2 technology = basic_machine_tools }
+        }
+    }
+
+    focus = {
+        id = UKH_radar_program
+        icon = GFX_goal_generic_radar
+        prerequisite = { focus = UKH_design_bureaus }
+        x = 70
+        y = 4
+        cost = 12
+
+        completion_reward = {
+            221 = { add_building_construction = { type = radar_station level = 1 instant_build = yes } }
+        }
+    }
+
+    focus = {
+        id = UKH_rocket_department
+        icon = GFX_goal_generic_scientific_exchange
+        prerequisite = { focus = UKH_design_bureaus }
+        x = 72
+        y = 4
+        cost = 12
+
+        completion_reward = {
+            221 = { add_building_construction = { type = rocket_site level = 1 instant_build = yes } }
+        }
+    }
+
+    focus = {
+        id = UKH_jet_propulsion_lab
+        icon = GFX_goal_generic_scientific_exchange
+        prerequisite = { focus = UKH_rocket_department }
+        x = 73
+        y = 5
+        cost = 14
+
+        completion_reward = {
+            add_political_power = 50
+        }
+    }
+
+    focus = {
+        id = UKH_ballistic_missiles
+        icon = GFX_goal_generic_major_war
+        prerequisite = { focus = UKH_jet_propulsion_lab }
+        x = 74
+        y = 6
+        cost = 16
+
+        completion_reward = {
+            add_war_support = 0.05
+        }
+    }
+
+    focus = {
+        id = UKH_atomic_research
+        icon = GFX_goal_generic_nuclear
+        prerequisite = { focus = UKH_rocket_department }
+        x = 71
+        y = 5
+        cost = 18
+
+        completion_reward = { 
+            add_research_slot = 1 
+            221 = { add_building_construction = { type = nuclear_reactor level = 1 instant_build = yes } }
+        }
+    }
+
+    focus = {
+        id = UKH_advanced_electronics
+        icon = GFX_goal_generic_electronics
+        prerequisite = { focus = UKH_design_bureaus }
+        x = 73
+        y = 3
+        cost = 14
+
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.75 uses = 2 technology = electronic_mechanical_engineering }
+        }
+    }
+
+    focus = {
+        id = UKH_computing_lab
+        icon = GFX_goal_tfv_modernize_tactics
+        prerequisite = { focus = UKH_advanced_electronics }
+        x = 74
+        y = 4
+        cost = 16
+
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.8 uses = 1 technology = mechanical_computing }
+        }
+    }
+
+    focus = {
+        id = UKH_military_cryptography
+        icon = GFX_goal_generic_intelligence_exchange
+        prerequisite = { focus = UKH_computing_lab }
+        x = 75
+        y = 5
+        cost = 14
+
+        completion_reward = {
+            add_political_power = 60
+        }
+    }
+
+# =====================================================
+# 4. ARMORED DOCTRINE & TANK PROGRAM
+# =====================================================
+
+    focus = {
+        id = UKH_red_garrison
+        icon = GFX_goal_generic_army_motorized
+        prerequisite = { focus = UKH_military_reform }
+        x = 78
+        y = 1
+        cost = 10
+
+        completion_reward = { army_experience = 35 }
+    }
+
+    focus = {
+        id = UKH_medium_tank_program
+        icon = GFX_goal_generic_build_tank
+        prerequisite = { focus = UKH_red_garrison }
+        x = 77
+        y = 2
+        cost = 12
+
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.9 uses = 2 technology = basic_medium_tank_chassis }
+            army_experience = 50
+        }
+    }
+
+    focus = {
+        id = UKH_heavy_tank_program
+        icon = GFX_goal_generic_army_tanks2
+        prerequisite = { focus = UKH_red_garrison }
+        x = 79
+        y = 2
+        cost = 14
+
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.85 uses = 2 technology = basic_heavy_tank_chassis }
+            army_experience = 45
+        }
+    }
+
+    focus = {
+        id = UKH_super_heavy_tank
+        icon = GFX_goal_generic_army_tanks2
+        prerequisite = { focus = UKH_heavy_tank_program }
+        x = 80
+        y = 3
+        cost = 20
+
+        completion_reward = {
+            army_experience = 25
+        }
+    }
+
+    focus = {
+        id = UKH_armored_spearhead
+        icon = GFX_goal_generic_army_tanks
+        prerequisite = { focus = UKH_medium_tank_program }
+        x = 76
+        y = 3
+        cost = 12
+
+        completion_reward = { army_experience = 55 }
+    }
+
+    focus = {
+        id = UKH_tank_destroyers
+        icon = GFX_goal_generic_army_tanks2
+        prerequisite = { focus = UKH_armored_spearhead }
+        x = 76
+        y = 4
+        cost = 12
+
+        completion_reward = {
+            army_experience = 20
+        }
+    }
+
+    focus = {
+        id = UKH_self_propelled_artillery
+        icon = GFX_goal_generic_construct_military
+        prerequisite = { focus = UKH_tank_destroyers }
+        x = 75
+        y = 5
+        cost = 12
+
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.5 uses = 1 technology = artillery1 }
+            army_experience = 25
+        }
+    }
+
+    focus = {
+        id = UKH_heavy_breakthrough_units
+        icon = GFX_goal_generic_army_doctrines
+        prerequisite = { focus = UKH_heavy_tank_program }
+        x = 80
+        y = 4
+        cost = 14
+
+        completion_reward = { army_experience = 60 }
+    }
+
+    focus = {
+        id = UKH_mobile_armor_corps
+        icon = GFX_goal_generic_motorized_army
+        prerequisite = { focus = UKH_medium_tank_program }
+        x = 77
+        y = 4
+        cost = 14
+
+        completion_reward = {
+            add_political_power = 50
+        }
+    }
+
+    focus = {
+        id = UKH_logistics_motorization
+        icon = GFX_goal_generic_army_motorized
+        prerequisite = { focus = UKH_mobile_armor_corps }
+        x = 76
+        y = 5
+        cost = 12
+
+        completion_reward = {
+            add_war_support = 0.05
+        }
+    }
+
+    focus = {
+        id = UKH_steel_wave
+        icon = GFX_goal_generic_major_war
+        prerequisite = { focus = UKH_armored_spearhead focus = UKH_heavy_breakthrough_units }
+        x = 78
+        y = 5
+        cost = 18
+
+        completion_reward = {
+            add_war_support = 0.17
+            army_experience = 110
+        }
+    }
+
+# =====================================================
+# 5. TACTICAL AIR FORCE PROGRAM
+# =====================================================
+
+    focus = {
+        id = UKH_restore_airfields_tactical
+        icon = GFX_goal_generic_construct_air_base
+        prerequisite = { focus = UKH_design_bureaus }
+        x = 50
+        y = 5
+        cost = 10
+
+        completion_reward = {
+            221 = {
+                add_building_construction = {
+                    type = air_base
+                    level = 2
+                    instant_build = yes
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = UKH_aircraft_designers_tactical
+        icon = GFX_goal_generic_air_fighter
+        prerequisite = { focus = UKH_restore_airfields_tactical }
+        x = 45
+        y = 6
+        cost = 10
+
+        completion_reward = {
+            air_experience = 25
+        }
+    }
+
+    focus = {
+        id = UKH_cas_command_tactical
+        icon = GFX_goal_generic_CAS
+        prerequisite = { focus = UKH_aircraft_designers_tactical }
+        x = 55
+        y = 7
+        cost = 10
+
+        completion_reward = {
+            add_political_power = 50
+        }
+    }
+
+    focus = {
+        id = UKH_air_defense_grid_tactical
+        icon = GFX_goal_generic_air_defense
+        prerequisite = { focus = UKH_aircraft_designers_tactical }
+        x = 45
+        y = 7
+        cost = 10
+
+        completion_reward = {
+            221 = {
+                add_building_construction = {
+                    type = anti_air_building
+                    level = 3
+                    instant_build = yes
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = UKH_close_air_support_doctrine
+        icon = GFX_goal_generic_air_doctrine
+        prerequisite = { focus = UKH_cas_command_tactical }
+        x = 50
+        y = 7
+        cost = 12
+
+        completion_reward = {
+            air_experience = 30
+        }
+    }
+
+# =====================================================
+# 5b. STRATEGIC AIR FORCE PROGRAM
+# =====================================================
+
+    focus = {
+        id = UKH_restore_airfields
+        icon = GFX_goal_generic_construct_air_base
+        prerequisite = { focus = UKH_design_bureaus }
+        x = 72
+        y = 6
+        cost = 12
+
+        completion_reward = {
+            221 = { add_building_construction = { type = air_base level = 4 instant_build = yes } }
+            air_experience = 40
+        }
+    }
+
+    focus = {
+        id = UKH_aircraft_designers
+        icon = GFX_goal_generic_air_fighter
+        prerequisite = { focus = UKH_restore_airfields }
+        x = 71
+        y = 7
+        cost = 12
+
+        completion_reward = {
+            air_experience = 50
+        }
+    }
+
+    focus = {
+        id = UKH_cas_command
+        icon = GFX_goal_generic_CAS
+        prerequisite = { focus = UKH_aircraft_designers }
+        x = 70
+        y = 8
+        cost = 14
+
+        completion_reward = {
+            add_political_power = 60
+        }
+    }
+
+    focus = {
+        id = UKH_strategic_bombers
+        icon = GFX_goal_generic_air_bomber
+        prerequisite = { focus = UKH_aircraft_designers }
+        x = 72
+        y = 8
+        cost = 14
+
+        completion_reward = {
+            add_war_support = 0.05
+        }
+    }
+
+    focus = {
+        id = UKH_air_defense_grid
+        icon = GFX_goal_generic_air_defense
+        prerequisite = { focus = UKH_restore_airfields }
+        x = 73
+        y = 7
+        cost = 12
+
+        completion_reward = {
+            221 = { add_building_construction = { type = anti_air_building level = 4 instant_build = yes } }
+        }
+    }
+
+    focus = {
+        id = UKH_advanced_air_doctrine
+        icon = GFX_goal_generic_air_doctrine
+        prerequisite = { focus = UKH_cas_command focus = UKH_strategic_bombers }
+        x = 71
+        y = 9
+        cost = 16
+
+        completion_reward = {
+            air_experience = 70
+        }
+    }
+
+# =====================================================
+# 6. EASTERN HEGEMONY
+# =====================================================
+
+    focus = {
+        id = UKH_vanguard_of_the_east
+        icon = GFX_goal_generic_national_unity
+        prerequisite = { focus = UKH_steel_wave }
+        x = 80
+        y = 5
+        cost = 14
+
+        completion_reward = {
+            add_war_support = 0.15
+            add_stability = 0.06
+            add_political_power = 100
+        }
+    }
+
+    focus = {
+        id = UKH_subdue_the_donbas
+        icon = GFX_goal_generic_demand_territory
+        prerequisite = { focus = UKH_vanguard_of_the_east }
+        x = 79
+        y = 6
+        cost = 12
+
+        completion_reward = {
+            227 = { add_core_of = ROOT }
+            if = { limit = { country_exists = UDN } create_wargoal = { type = annex_everything target = UDN } }
+        }
+    }
+
+    focus = {
+        id = UKH_march_on_kyiv
+        icon = GFX_goal_generic_major_war
+        prerequisite = { focus = UKH_vanguard_of_the_east }
+        x = 81
+        y = 6
+        cost = 14
+
+        completion_reward = {
+            202 = { add_core_of = ROOT }
+            if = { limit = { country_exists = KYI } create_wargoal = { type = annex_everything target = KYI } }
+        }
+    }
+
+
+    focus = {
+        id = UKH_claim_the_steppe
+        icon = GFX_goal_generic_war_with_neighbors
+        prerequisite = { focus = UKH_subdue_the_donbas }
+        x = 78
+        y = 7
+        cost = 12
+
+        completion_reward = { add_war_support = 0.08 }
+    }
+
+    focus = {
+        id = UKH_secure_the_dnieper
+        icon = GFX_goal_generic_defence
+        prerequisite = { focus = UKH_march_on_kyiv }
+        x = 81
+        y = 8
+        cost = 12
+
+        completion_reward = { add_stability = 0.07 }
+    }
+
+    focus = {
+        id = UKH_unify_eastern_ukraine
+        icon = GFX_goal_generic_national_unity
+        prerequisite = {
+            focus = UKH_claim_the_steppe
+            focus = UKH_secure_the_dnieper
+        }
+        x = 80
+        y = 9
+        cost = 18
+
+        completion_reward = {
+            add_political_power = 250
+            add_stability = 0.20
+            add_war_support = 0.20
+        }
+    }
+
+# =====================================================
+# 7. THE IRON REPUBLIC
+# =====================================================
+
+    focus = {
+        id = UKH_the_iron_republic
+        icon = GFX_goal_generic_national_unity
+        prerequisite = { focus = UKH_unify_eastern_ukraine }
+        x = 80
+        y = 11
+        cost = 20
+
+        completion_reward = {
+            set_politics = { ruling_party = neutrality elections_allowed = no }
+            add_stability = 0.25
+            add_war_support = 0.25
+            add_political_power = 200
+        }
+    }
+
+    focus = {
+        id = UKH_new_eastern_order
+        icon = GFX_goal_generic_production2
+        prerequisite = { focus = UKH_the_iron_republic }
+        x = 79
+        y = 12
+        cost = 18
+
+        completion_reward = {
+            221 = { add_building_construction = { type = industrial_complex level = 6 instant_build = yes } }
+        }
+    }
+
+    focus = {
+        id = UKH_army_of_the_republic
+        icon = GFX_goal_generic_army_drill
+        prerequisite = { focus = UKH_the_iron_republic }
+        x = 81
+        y = 12
+        cost = 18
+
+        completion_reward = {
+            army_experience = 120
+            add_manpower = 150000
+        }
+    }
+
+    focus = {
+        id = UKH_forge_of_ukraine
+        icon = GFX_goal_generic_war_with_comintern
+        prerequisite = {
+            focus = UKH_new_eastern_order
+            focus = UKH_army_of_the_republic
+        }
+        x = 80
+        y = 13
+        cost = 25
+
+        completion_reward = {
+            add_political_power = 400
+            add_stability = 0.30
+            add_war_support = 0.30
+            custom_effect_tooltip = "Харків стає кузнею нової Східної імперії"
+        }
+    }
+
+    focus = {
+        id = UKH_eternal_harvest
+        icon = GFX_goal_generic_major_war
+        prerequisite = { focus = UKH_forge_of_ukraine }
+        x = 80
+        y = 14
+        cost = 30
+
+        completion_reward = {
+            add_political_power = 500
+            add_stability = 0.35
+            add_war_support = 0.35
+            221 = { add_building_construction = { type = industrial_complex level = 7 instant_build = yes } }
+        }
+    }
+
+    focus = {
+        id = UKH_black_sea_fleet_rebirth
+        icon = GFX_goal_generic_navy_buildup
+        prerequisite = { focus = UKH_eternal_harvest }
+        x = 79
+        y = 14
+        cost = 20
+
+        completion_reward = {
+            navy_experience = 50
+            # Морська база будується строго на провінційному рівні через провінцію верфі
+            add_building_construction = { type = dockyard level = 2 instant_build = yes }
+        }
+    }
+
+    focus = {
+        id = UKH_continental_power
+        icon = GFX_goal_generic_major_war
+        prerequisite = { focus = UKH_eternal_harvest }
+        x = 81
+        y = 14
+        cost = 20
+
+        completion_reward = {
+            add_war_support = 0.10
+        }
+    }
+
+    focus = {
+        id = UKH_pax_kharkiv
+        icon = GFX_goal_generic_national_unity
+        prerequisite = { focus = UKH_black_sea_fleet_rebirth focus = UKH_continental_power }
+        x = 80
+        y = 15
+        cost = 35
+
+        completion_reward = {
+            add_stability = 0.20
+            add_political_power = 300
+            221 = { add_building_construction = { type = special_project_facility level = 1 instant_build = yes } }
+        }
+    }
+
+# =====================================================
+# 8. FOREIGN RELATIONS & BORDER SECURITY
+# =====================================================
+
+    focus = {
+        id = UKH_foreign_recognition
+        icon = GFX_goal_generic_diplomacy
+        prerequisite = { focus = UKH_industrial_directorate }
+        x = 85
+        y = 1
+        cost = 10
+
+        completion_reward = {
+            add_political_power = 100
+        }
+    }
+
+    focus = {
+        id = UKH_anti_comintern_pact
+        icon = GFX_goal_generic_defence
+        prerequisite = { focus = UKH_foreign_recognition }
+        x = 84
+        y = 2
+        cost = 12
+
+        completion_reward = {
+            add_war_support = 0.05
+        }
+    }
+
+    focus = {
+        id = UKH_import_machine_tools
+        icon = GFX_goal_generic_trade
+        prerequisite = { focus = UKH_foreign_recognition }
+        x = 86
+        y = 2
+        cost = 12
+
+        completion_reward = {
+            add_stability = 0.05
+            add_tech_bonus = { bonus = 0.5 uses = 1 technology = improved_machine_tools }
+        }
+    }
+
+    focus = {
+        id = UKH_border_fortifications
+        icon = GFX_goal_generic_defence
+        prerequisite = { focus = UKH_anti_comintern_pact }
+        x = 85
+        y = 3
+        cost = 15
+
+        completion_reward = {
+            221 = { add_building_construction = { type = bunker level = 2 instant_build = yes } }
+        }
+    }
+}

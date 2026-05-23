@@ -1,0 +1,199 @@
+﻿l_english:
+ # 1. ПОЛІТИКА ТА ЦЕНТРАЛЬНА ВЛАДА
+ KYI_capital_administration:0 "Capital Administration"
+ KYI_capital_administration_desc:0 "We must restore order and establish proper government structures in Kyiv. The capital must become the seat of functional state power."
+ 
+ KYI_restore_ministries:0 "Restore Ministries"
+ KYI_restore_ministries_desc:0 "Rebuild the governmental ministries and establish professional bureaucracy to manage the state affairs."
+ 
+ KYI_emergency_parliament:0 "Emergency Parliament"
+ KYI_emergency_parliament_desc:0 "Convene an emergency parliament to establish basic governmental legitimacy and legislative framework."
+ 
+ KYI_anti_corruption_committee:0 "Anti-Corruption Committee"
+ KYI_anti_corruption_committee_desc:0 "Launch a strict campaign against corruption and organized crime within government institutions."
+ 
+ KYI_oligarchic_compromise:0 "Oligarchic Compromise"
+ KYI_oligarchic_compromise_desc:0 "Reach a compromise with oligarchs to stabilize the economy through private-public cooperation."
+ 
+ KYI_sbu_reform:0 "SBU Reform"
+ KYI_sbu_reform_desc:0 "Reorganize and modernize the Security Service of Ukraine (SBU) for better intelligence operations."
+ 
+ KYI_crush_saboteurs:0 "Crush Saboteurs"
+ KYI_crush_saboteurs_desc:0 "Launch operations to eliminate sabotage networks and foreign agents within our territory."
+ 
+ KYI_media_consolidation:0 "Media Consolidation"
+ KYI_media_consolidation_desc:0 "Consolidate control over media to ensure consistent messaging and reduce disinformation."
+ 
+ KYI_national_mobilization_act:0 "National Mobilization Act"
+ KYI_national_mobilization_act_desc:0 "Pass legislation enabling rapid military mobilization and conscription when needed."
+
+
+ KYI_rebuild_kyiv:0 "Rebuild Kyiv"
+ KYI_rebuild_kyiv_desc:0 "Invest in reconstructing Kyiv's industrial and commercial infrastructure to restore economic capacity."
+ 
+ KYI_infrastructure_repair:0 "Infrastructure Repair"
+ KYI_infrastructure_repair_desc:0 "Repair roads, railways, and utilities damaged during the collapse."
+ 
+ KYI_ukrzaliznytsia_recovery:0 "Ukrzaliznytsia Recovery"
+ KYI_ukrzaliznytsia_recovery_desc:0 "Restore the Ukrainian railway system to facilitate trade and military logistics."
+ 
+ KYI_restore_banks:0 "Restore Banks"
+ KYI_restore_banks_desc:0 "Stabilize the financial sector and restore banking infrastructure."
+ 
+ KYI_agricultural_boom:0 "Agricultural Boom"
+ KYI_agricultural_boom_desc:0 "Invest in Ukrainian agriculture to restore grain production to pre-collapse levels."
+ 
+ KYI_grain_exports:0 "Grain Exports"
+ KYI_grain_exports_desc:0 "Export Ukrainian grain on the world market to generate foreign currency and strengthen ties with trading partners."
+ 
+ KYI_expand_industry:0 "Expand Industry"
+ KYI_expand_industry_desc:0 "Build new industrial facilities to increase production capacity and create employment."
+ 
+ KYI_energy_independence:0 "Energy Independence"
+ KYI_energy_independence_desc:0 "Develop domestic energy resources to reduce dependence on foreign supplies."
+ 
+ KYI_military_industrial_complex:0 "Military Industrial Complex"
+ KYI_military_industrial_complex_desc:0 "Establish and expand arms factories to support military modernization."
+ 
+ KYI_malyshev_plant_revival:0 "Malyshev Plant Revival"
+ KYI_malyshev_plant_revival_desc:0 "Restore the legendary Malyshev Tank Factory to support domestic tank production."
+ 
+ KYI_antonov_design_bureau:0 "Antonov Design Bureau"
+ KYI_antonov_design_bureau_desc:0 "Revive the Antonov Design Bureau to develop advanced Ukrainian aircraft."
+
+ KYI_military_reform:0 "Military Reform"
+ KYI_military_reform_desc:0 "Reorganize and modernize the military to meet contemporary security threats."
+ 
+ KYI_national_guard:0 "National Guard"
+ KYI_national_guard_desc:0 "Establish a professional National Guard to provide homeland defense and internal security."
+ 
+ KYI_professional_army:0 "Professional Army"
+ KYI_professional_army_desc:0 "Transition to an all-volunteer professional military force with advanced training."
+ 
+ KYI_nato_standards:0 "NATO Standards"
+ KYI_nato_standards_desc:0 "Adopt NATO military doctrine and standards for interoperability with Western allies."
+ 
+ KYI_soviet_legacy:0 "Soviet Legacy"
+ KYI_soviet_legacy_desc:0 "Maintain and improve Soviet-era military tactics and equipment doctrine."
+ 
+ KYI_special_forces_sso:0 "Special Forces (SSO)"
+ KYI_special_forces_sso_desc:0 "Develop elite special operations forces for asymmetric warfare capabilities."
+ 
+ KYI_kyiv_arsenal:0 "Kyiv Arsenal"
+ KYI_kyiv_arsenal_desc:0 "Expand the Kyiv Arsenal to mass-produce military equipment and ammunition."
+ 
+ KYI_air_force_rebirth:0 "Air Force Rebirth"
+ KYI_air_force_rebirth_desc:0 "Rebuild the Ukrainian Air Force from remaining assets and new acquisitions."
+ 
+ KYI_close_air_support:0 "Close Air Support"
+ KYI_close_air_support_desc:0 "Develop tactical air support capabilities to enhance ground operations."
+ 
+ KYI_naval_remnants:0 "Naval Remnants"
+ KYI_naval_remnants_desc:0 "Organize and reinforce remaining naval forces for coastal defense."
+ 
+ KYI_dnipro_flotilla:0 "Dnipro Flotilla"
+ KYI_dnipro_flotilla_desc:0 "Establish river flotillas for inland waterway defense and operations."
+
+
+ KYI_foreign_ministry:0 "Foreign Ministry"
+ KYI_foreign_ministry_desc:0 "Restore the Ministry of Foreign Affairs to conduct international diplomacy."
+ 
+ KYI_western_approach:0 "Western Approach"
+ KYI_western_approach_desc:0 "Align with Western nations and establish strong ties with NATO and the EU."
+ 
+ KYI_contact_poland:0 "Contact Poland"
+ KYI_contact_poland_desc:0 "Establish close diplomatic and military cooperation with Poland."
+ 
+ KYI_eu_integration_steps:0 "EU Integration Steps"
+ KYI_eu_integration_steps_desc:0 "Begin the process of European Union integration and alignment with European standards."
+ 
+ KYI_us_military_aid:0 "US Military Aid"
+ KYI_us_military_aid_desc:0 "Secure military assistance and supplies from the United States."
+ 
+ KYI_join_western_bloc:0 "Join Western Bloc"
+ KYI_join_western_bloc_desc:0 "Formally align Ukraine with NATO and Western democratic institutions."
+ 
+ KYI_neutral_path:0 "Neutral Path"
+ KYI_neutral_path_desc:0 "Pursue a policy of military and political neutrality, balancing between East and West."
+ 
+ KYI_turkey_trade_agreement:0 "Turkey Trade Agreement"
+ KYI_turkey_trade_agreement_desc:0 "Establish comprehensive trade and diplomatic relations with Turkey."
+ 
+ KYI_china_partnership:0 "China Partnership"
+ KYI_china_partnership_desc:0 "Develop economic and technological partnerships with the People's Republic of China."
+ 
+ KYI_intermarium_concept:0 "Intermarium Concept"
+ KYI_intermarium_concept_desc:0 "Lead a federation of Central and Eastern European nations independent of major powers."
+ 
+ KYI_fortress_ukraine:0 "Fortress Ukraine"
+ KYI_fortress_ukraine_desc:0 "Transform Ukraine into a secure fortress prepared for all contingencies."
+ 
+ KYI_communist_path:0 "Communist Path"
+ KYI_communist_path_desc:0 "Align with communist ideology and Soviet-style governance."
+ 
+ KYI_reach_out_east:0 "Reach Out East"
+ KYI_reach_out_east_desc:0 "Establish close ties with the Soviet Union and other communist states."
+ 
+ KYI_workers_councils:0 "Workers' Councils"
+ KYI_workers_councils_desc:0 "Establish workers' councils and socialist labor organizations."
+
+
+ KYI_reopen_universities:0 "Reopen Universities"
+ KYI_reopen_universities_desc:0 "Restore Ukrainian universities to their former scholarly excellence."
+ 
+ KYI_tech_base:0 "Technology Base"
+ KYI_tech_base_desc:0 "Establish research facilities for computing and advanced technologies."
+ 
+ KYI_advanced_electronics:0 "Advanced Electronics"
+ KYI_advanced_electronics_desc:0 "Develop indigenous advanced electronics and microelectronics industry."
+ 
+ KYI_drone_technologies:0 "Drone Technologies"
+ KYI_drone_technologies_desc:0 "Pioneer development of unmanned aerial systems and drone warfare tactics."
+ 
+ KYI_fpv_squads:0 "FPV Squads"
+ KYI_fpv_squads_desc:0 "Train specialized units in first-person-view drone operations and tactics."
+ 
+ KYI_cyber_defense:0 "Cyber Defense"
+ KYI_cyber_defense_desc:0 "Develop comprehensive cyber defense capabilities and digital infrastructure protection."
+ 
+ KYI_domestic_missile_program:0 "Domestic Missile Program"
+ KYI_domestic_missile_program_desc:0 "Develop indigenous ballistic and cruise missile systems."
+ 
+ KYI_ai_military_research:0 "AI Military Research"
+ KYI_ai_military_research_desc:0 "Conduct research into artificial intelligence applications for military purposes."
+ 
+ KYI_modern_armor_program:0 "Modern Armor Program"
+ KYI_modern_armor_program_desc:0 "Design and develop modern main battle tanks and armored vehicles."
+ 
+ KYI_quantum_computing:0 "Quantum Computing"
+ KYI_quantum_computing_desc:0 "Pioneer research into quantum computing for advanced calculations."
+ 
+ KYI_future_warfare:0 "Future Warfare"
+ KYI_future_warfare_desc:0 "Ukraine emerges as a leading military technology power."
+
+ KYI_prepare_counteroffensive:0 "Prepare Counteroffensive"
+ KYI_prepare_counteroffensive_desc:0 "Mobilize forces and prepare strategic counteroffensive operations."
+ 
+ KYI_sole_legitimate_government:0 "Sole Legitimate Government"
+ KYI_sole_legitimate_government_desc:0 "Declare Kyiv as the sole legitimate government of all Ukrainian territories."
+ 
+ KYI_claim_the_west:0 "Claim the West"
+ KYI_claim_the_west_desc:0 "Assert claims over western Ukrainian territories."
+ 
+ KYI_claim_the_south:0 "Claim the South"
+ KYI_claim_the_south_desc:0 "Assert claims over southern Ukrainian territories including Crimea."
+ 
+ KYI_claim_the_east:0 "Claim the East"
+ KYI_claim_the_east_desc:0 "Assert claims over eastern Ukrainian territories."
+ 
+ KYI_declare_unification_war:0 "Declare Unification War"
+ KYI_declare_unification_war_desc:0 "Launch military operations to reunify Ukraine under Kyiv's control."
+ 
+ KYI_integrate_liberated_lands:0 "Integrate Liberated Lands"
+ KYI_integrate_liberated_lands_desc:0 "Incorporate and integrate newly liberated territories into the unified state."
+ 
+ KYI_rebuild_the_ruins:0 "Rebuild the Ruins"
+ KYI_rebuild_the_ruins_desc:0 "Launch massive reconstruction efforts across all Ukrainian territories."
+ 
+ KYI_united_ukraine:0 "United Ukraine"
+ KYI_united_ukraine_desc:0 "Kyiv has successfully reunited Ukraine under its control."

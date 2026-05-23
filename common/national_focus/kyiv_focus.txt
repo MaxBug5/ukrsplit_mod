@@ -1,0 +1,892 @@
+focus_tree = {
+    id = kyiv_exclusive_tree
+    country = {
+        factor = 0
+        modifier = {
+            add = 10
+            tag = KYI
+        }
+    }
+    default = no
+
+# =====================================================
+# 1. ПОЛІТИКА ТА ЦЕНТРАЛЬНА ВЛАДА (x: 40-50)
+# =====================================================
+    focus = {
+        id = KYI_capital_administration
+        icon = GFX_goal_continuous_suppression
+        x = 45
+        y = 0
+        cost = 10
+        available = { always = yes } 
+        completion_reward = {
+            remove_ideas = kyiv_political_chaos # Змінено на новий ID
+            add_political_power = 130
+            add_stability = 0.12
+        }
+    }
+
+    focus = {
+        id = KYI_restore_ministries
+        icon = GFX_goal_generic_political_reform
+        prerequisite = { focus = KYI_capital_administration }
+        x = 45
+        y = 1
+        cost = 10
+        completion_reward = {
+            add_political_power = 80
+            add_stability = 0.06
+        }
+    }
+
+    focus = {
+        id = KYI_emergency_parliament
+        icon = GFX_goal_generic_national_unity
+        prerequisite = { focus = KYI_restore_ministries }
+        x = 45
+        y = 2
+        cost = 10
+        completion_reward = {
+            add_political_power = 50
+            add_stability = 0.05
+        }
+    }
+
+    focus = {
+        id = KYI_anti_corruption_committee
+        icon = GFX_goal_generic_secret_police
+        prerequisite = { focus = KYI_emergency_parliament }
+        mutually_exclusive = { focus = KYI_oligarchic_compromise }
+        x = 43
+        y = 3
+        cost = 10
+        completion_reward = {
+            add_stability = 0.10
+            add_political_power = -30
+            custom_effect_tooltip = "Початок жорсткої боротьби з корупцією."
+        }
+    }
+
+    focus = {
+        id = KYI_oligarchic_compromise
+        icon = GFX_goal_generic_trade
+        prerequisite = { focus = KYI_emergency_parliament }
+        mutually_exclusive = { focus = KYI_anti_corruption_committee }
+        x = 47
+        y = 3
+        cost = 10
+        completion_reward = {
+            add_political_power = 150
+            add_stability = -0.05
+        }
+    }
+
+    focus = {
+        id = KYI_sbu_reform
+        icon = GFX_goal_generic_intelligence_exchange
+        prerequisite = { focus = KYI_restore_ministries }
+        x = 41
+        y = 2
+        cost = 10
+        completion_reward = {
+            add_political_power = 50
+        }
+    }
+
+    focus = {
+        id = KYI_crush_saboteurs
+        icon = GFX_goal_continuous_suppression
+        prerequisite = { focus = KYI_sbu_reform }
+        x = 41
+        y = 3
+        cost = 10
+        completion_reward = {
+            add_stability = 0.05
+            add_war_support = 0.05
+        }
+    }
+
+    focus = {
+        id = KYI_media_consolidation
+        icon = GFX_goal_generic_propaganda
+        prerequisite = { focus = KYI_restore_ministries }
+        x = 49
+        y = 2
+        cost = 10
+        completion_reward = {
+            add_stability = 0.08
+        }
+    }
+
+    focus = {
+        id = KYI_national_mobilization_act
+        icon = GFX_goal_generic_major_war
+        prerequisite = { focus = KYI_emergency_parliament }
+        x = 45
+        y = 4
+        cost = 10
+        completion_reward = {
+            add_war_support = 0.10
+            add_political_power = 50
+        }
+    }
+
+# =====================================================
+# 2. ЕКОНОМІКА, ІНФРАСТРУКТУРА ТА ВПК (x: 25-35)
+# =====================================================
+    focus = {
+        id = KYI_rebuild_kyiv
+        icon = GFX_goal_generic_construct_civilian
+        prerequisite = { focus = KYI_capital_administration }
+        x = 32
+        y = 1
+        cost = 10
+        completion_reward = {
+            remove_ideas = kyiv_shattered_economy 
+            202 = {
+                add_extra_state_shared_building_slots = 3
+                add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+            }
+        }
+    }
+
+    focus = {
+        id = KYI_infrastructure_repair
+        icon = GFX_goal_generic_construct_infrastructure
+        prerequisite = { focus = KYI_rebuild_kyiv }
+        x = 29
+        y = 2
+        cost = 10
+        completion_reward = {
+            202 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+        }
+    }
+
+    focus = {
+        id = KYI_ukrzaliznytsia_recovery
+        icon = GFX_goal_generic_railway_construction
+        prerequisite = { focus = KYI_infrastructure_repair }
+        x = 28
+        y = 3
+        cost = 10
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.5 uses = 2 category = industry }
+        }
+    }
+
+    focus = {
+        id = KYI_resource_exploration
+        icon = GFX_goal_generic_production
+        prerequisite = { focus = KYI_infrastructure_repair }
+        x = 30
+        y = 3
+        cost = 10
+        completion_reward = {
+            # Додаємо ресурси до столиці, щоб економіка мала базу
+            202 = {
+                add_resource = { type = steel amount = 12 }
+                add_resource = { type = aluminium amount = 6 }
+            }
+        }
+    }
+
+    focus = {
+        id = KYI_restore_banks
+        icon = GFX_goal_generic_trade
+        prerequisite = { focus = KYI_rebuild_kyiv }
+        x = 35
+        y = 2
+        cost = 10
+        completion_reward = {
+            add_political_power = 60
+            add_stability = 0.05
+        }
+    }
+
+    focus = {
+        id = KYI_agricultural_boom
+        icon = GFX_goal_generic_production
+        prerequisite = { focus = KYI_restore_banks }
+        x = 33
+        y = 3
+        cost = 10
+        completion_reward = {
+            add_stability = 0.05
+            202 = { add_extra_state_shared_building_slots = 1 }
+        }
+    }
+
+    focus = {
+        id = KYI_grain_exports
+        icon = GFX_goal_generic_trade
+        prerequisite = { focus = KYI_agricultural_boom }
+        x = 33
+        y = 4
+        cost = 10
+        completion_reward = {
+            add_political_power = 100
+        }
+    }
+
+    # -- ОБ'ЄДНАНА ГІЛКА ПРОМИСЛОВОСТІ --
+    focus = {
+        id = KYI_national_industrial_plan
+        icon = GFX_goal_generic_construct_civ_factory
+        prerequisite = { focus = KYI_restore_banks }
+        x = 37
+        y = 3
+        cost = 12
+        completion_reward = {
+            202 = { 
+                add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+                add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+            }
+        }
+    }
+
+    focus = {
+        id = KYI_heavy_industry_expansion
+        icon = GFX_goal_generic_construct_military
+        prerequisite = { focus = KYI_national_industrial_plan }
+        x = 37
+        y = 4
+        cost = 12
+        completion_reward = {
+            202 = { 
+                add_extra_state_shared_building_slots = 2
+                add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+            }
+        }
+    }
+
+    focus = {
+        id = KYI_energy_independence
+        icon = GFX_goal_generic_construct_synthetic_refinery
+        prerequisite = { focus = KYI_heavy_industry_expansion }
+        x = 35
+        y = 5
+        cost = 10
+        completion_reward = {
+            202 = {
+                add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+            }
+            add_tech_bonus = { bonus = 0.5 uses = 1 category = industry }
+        }
+    }
+
+    focus = {
+        id = KYI_malyshev_plant_revival
+        icon = GFX_goal_generic_army_tanks
+        prerequisite = { focus = KYI_heavy_industry_expansion }
+        x = 37
+        y = 5
+        cost = 10
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.5 uses = 1 category = armor }
+        }
+    }
+
+    focus = {
+        id = KYI_antonov_design_bureau
+        icon = GFX_goal_generic_air_production
+        prerequisite = { focus = KYI_heavy_industry_expansion }
+        x = 39
+        y = 5
+        cost = 10
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.5 uses = 1 category = air_equipment }
+        }
+    }
+
+# =====================================================
+# 3. ВІЙСЬКОВА ГІЛКА (x: 55-65)
+# =====================================================
+    focus = {
+        id = KYI_military_reform
+        icon = GFX_goal_generic_army_doctrines
+        prerequisite = { focus = KYI_restore_ministries }
+        x = 60
+        y = 1
+        cost = 12
+        completion_reward = {
+            remove_ideas = kyiv_ruined_army # Змінено на новий ID
+            army_experience = 20
+        }
+    }
+
+    # -- АРМІЯ --
+    focus = {
+        id = KYI_national_guard
+        icon = GFX_goal_generic_army_motorized
+        prerequisite = { focus = KYI_military_reform }
+        x = 58
+        y = 2
+        cost = 10
+        completion_reward = { army_experience = 30 }
+    }
+
+    focus = {
+        id = KYI_professional_army
+        icon = GFX_goal_generic_national_pride
+        prerequisite = { focus = KYI_national_guard }
+        x = 58
+        y = 3
+        cost = 10
+        completion_reward = {
+            add_war_support = 0.05
+            army_experience = 20
+        }
+    }
+
+    focus = {
+        id = KYI_nato_standards
+        icon = GFX_goal_support_democracy
+        prerequisite = { focus = KYI_professional_army }
+        mutually_exclusive = { focus = KYI_soviet_legacy }
+        x = 56
+        y = 4
+        cost = 10
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.5 uses = 1 category = land_doctrine }
+        }
+    }
+
+    focus = {
+        id = KYI_soviet_legacy
+        icon = GFX_goal_support_communism
+        prerequisite = { focus = KYI_professional_army }
+        mutually_exclusive = { focus = KYI_nato_standards }
+        x = 60
+        y = 4
+        cost = 10
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.5 uses = 1 category = artillery }
+        }
+    }
+
+    focus = {
+        id = KYI_special_forces_sso
+        icon = GFX_goal_generic_special_forces
+        prerequisite = { focus = KYI_professional_army }
+        x = 58
+        y = 5
+        cost = 10
+        completion_reward = {
+            army_experience = 30
+            add_tech_bonus = { bonus = 0.5 uses = 1 category = infantry_weapons }
+        }
+    }
+
+    focus = {
+        id = KYI_kyiv_arsenal
+        icon = GFX_goal_generic_construct_military
+        prerequisite = { focus = KYI_military_reform }
+        x = 64
+        y = 2
+        cost = 12
+        completion_reward = {
+            202 = { add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
+        }
+    }
+
+    # -- ВПС ТА ФЛОТ --
+    focus = {
+        id = KYI_air_force_rebirth
+        icon = GFX_goal_generic_air_bomber
+        prerequisite = { focus = KYI_military_reform }
+        x = 68
+        y = 2
+        cost = 10
+        completion_reward = { air_experience = 30 }
+    }
+
+    focus = {
+        id = KYI_close_air_support
+        icon = GFX_goal_generic_cas
+        prerequisite = { focus = KYI_air_force_rebirth }
+        x = 67
+        y = 3
+        cost = 10
+        completion_reward = { add_tech_bonus = { bonus = 0.5 uses = 1 category = cas_bomber } }
+    }
+
+    focus = {
+        id = KYI_naval_remnants
+        icon = GFX_goal_generic_build_navy
+        prerequisite = { focus = KYI_military_reform }
+        x = 71
+        y = 2
+        cost = 10
+        completion_reward = { navy_experience = 20 }
+    }
+
+    focus = {
+        id = KYI_dnipro_flotilla
+        icon = GFX_goal_generic_navy_cruiser
+        prerequisite = { focus = KYI_naval_remnants }
+        x = 71
+        y = 3
+        cost = 10
+        completion_reward = { navy_experience = 30 }
+    }
+
+# =====================================================
+# 4. ДИПЛОМАТІЯ (x: 5-20)
+# =====================================================
+    focus = {
+        id = KYI_foreign_ministry
+        icon = GFX_goal_generic_diplomacy
+        prerequisite = { focus = KYI_restore_ministries }
+        x = 15
+        y = 1
+        cost = 10
+        completion_reward = { add_political_power = 80 }
+    }
+
+    # === ЗАХІД ===
+    focus = {
+        id = KYI_western_approach
+        icon = GFX_goal_support_democracy
+        prerequisite = { focus = KYI_foreign_ministry }
+        mutually_exclusive = { focus = KYI_neutral_path focus = KYI_communist_path }
+        x = 9
+        y = 2
+        cost = 12
+        completion_reward = { add_stability = 0.05 }
+    }
+
+    focus = {
+        id = KYI_contact_poland
+        icon = GFX_goal_support_democracy
+        prerequisite = { focus = KYI_western_approach }
+        x = 7
+        y = 3
+        cost = 10
+        completion_reward = {
+            POL = { add_opinion_modifier = { target = KYI modifier = large_increase } }
+        }
+    }
+
+    focus = {
+        id = KYI_eu_integration_steps
+        icon = GFX_goal_generic_trade
+        prerequisite = { focus = KYI_western_approach }
+        x = 11
+        y = 3
+        cost = 10
+        completion_reward = {
+            add_stability = 0.05
+            add_political_power = 50
+        }
+    }
+
+    focus = {
+        id = KYI_us_military_aid
+        icon = GFX_goal_generic_construct_military
+        prerequisite = { focus = KYI_contact_poland focus = KYI_eu_integration_steps }
+        x = 9
+        y = 4
+        cost = 10
+        completion_reward = {
+            army_experience = 50
+            add_timed_idea = { idea = KYI_neutral_trade_bonus days = 365 }
+        }
+    }
+
+    focus = {
+        id = KYI_join_western_bloc
+        icon = GFX_goal_join_allies
+        prerequisite = { focus = KYI_us_military_aid }
+        x = 9
+        y = 5
+        cost = 15
+        completion_reward = {
+            add_stability = 0.08
+            add_political_power = 100
+        }
+    }
+
+    # === НЕЙТРАЛЬНИЙ / МІЖМОР'Я ===
+    focus = {
+        id = KYI_neutral_path
+        icon = GFX_goal_generic_neutrality_focus
+        prerequisite = { focus = KYI_foreign_ministry }
+        mutually_exclusive = { focus = KYI_western_approach focus = KYI_communist_path }
+        x = 15
+        y = 2
+        cost = 12
+        completion_reward = { add_stability = 0.06 }
+    }
+
+    focus = {
+        id = KYI_turkey_trade_agreement
+        icon = GFX_goal_generic_trade
+        prerequisite = { focus = KYI_neutral_path }
+        x = 13
+        y = 3
+        cost = 12
+        completion_reward = {
+            TUR = { add_opinion_modifier = { target = KYI modifier = large_increase } }
+            add_timed_idea = { idea = KYI_neutral_trade_bonus days = 730 }
+        }
+    }
+
+    focus = {
+        id = KYI_china_partnership
+        icon = GFX_goal_generic_production
+        prerequisite = { focus = KYI_neutral_path }
+        x = 17
+        y = 3
+        cost = 14
+        completion_reward = {
+            CHI = { add_opinion_modifier = { target = KYI modifier = medium_increase } }
+            add_tech_bonus = { bonus = 0.4 uses = 2 category = electronics }
+        }
+    }
+
+    focus = {
+        id = KYI_intermarium_concept
+        icon = GFX_goal_generic_national_unity
+        prerequisite = { focus = KYI_turkey_trade_agreement focus = KYI_china_partnership }
+        x = 15
+        y = 4
+        cost = 15
+        completion_reward = {
+            add_political_power = 120
+            add_stability = 0.10
+        }
+    }
+
+    focus = {
+        id = KYI_fortress_ukraine
+        icon = GFX_goal_generic_defense
+        prerequisite = { focus = KYI_intermarium_concept }
+        x = 15
+        y = 5
+        cost = 15
+        completion_reward = {
+            add_war_support = 0.15
+            add_tech_bonus = { bonus = 1.0 uses = 1 category = land_doctrine }
+        }
+    }
+
+    # === КОМУНІСТИЧНИЙ ===
+    focus = {
+        id = KYI_communist_path
+        icon = GFX_goal_support_communism
+        prerequisite = { focus = KYI_foreign_ministry }
+        mutually_exclusive = { focus = KYI_western_approach focus = KYI_neutral_path }
+        x = 21
+        y = 2
+        cost = 12
+        completion_reward = {
+            add_popularity = { ideology = communism popularity = 0.18 }
+        }
+    }
+
+    focus = {
+        id = KYI_reach_out_east
+        icon = GFX_goal_generic_communist
+        prerequisite = { focus = KYI_communist_path }
+        x = 21
+        y = 3
+        cost = 10
+        completion_reward = {
+            SOV = { add_opinion_modifier = { target = KYI modifier = large_increase } }
+            add_tech_bonus = { bonus = 0.5 uses = 1 category = artillery }
+        }
+    }
+
+    focus = {
+        id = KYI_workers_councils
+        icon = GFX_goal_generic_production
+        prerequisite = { focus = KYI_reach_out_east }
+        x = 21
+        y = 4
+        cost = 10
+        completion_reward = {
+            add_stability = 0.10
+            add_political_power = 50
+        }
+    }
+
+# =====================================================
+# 5. ТЕХНОЛОГІЇ ТА ІННОВАЦІЇ (x: 80-95)
+# =====================================================
+    focus = {
+        id = KYI_reopen_universities
+        icon = GFX_goal_generic_scientific_exchange
+        prerequisite = { focus = KYI_capital_administration }
+        x = 85
+        y = 1
+        cost = 10
+        completion_reward = { add_research_slot = 1 }
+    }
+
+    focus = {
+        id = KYI_tech_base
+        icon = GFX_goal_generic_intelligence_exchange
+        prerequisite = { focus = KYI_reopen_universities }
+        x = 85
+        y = 2
+        cost = 12
+        completion_reward = {
+            add_political_power = 60
+            add_tech_bonus = { bonus = 0.5 uses = 1 category = computing_tech }
+        }
+    }
+
+    focus = {
+        id = KYI_advanced_electronics
+        icon = GFX_goal_generic_electronics
+        prerequisite = { focus = KYI_tech_base }
+        x = 85
+        y = 3
+        cost = 14
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.75 uses = 2 category = electronics }
+            add_research_slot = 1
+        }
+    }
+
+    focus = {
+        id = KYI_drone_technologies
+        icon = GFX_goal_generic_air_production
+        prerequisite = { focus = KYI_advanced_electronics }
+        x = 85
+        y = 4
+        cost = 14
+        completion_reward = {
+            air_experience = 60
+            add_tech_bonus = { bonus = 0.85 uses = 2 category = electronics }
+            add_tech_bonus = { bonus = 0.7 uses = 1 category = light_fighter }
+        }
+    }
+
+    focus = {
+        id = KYI_fpv_squads
+        icon = GFX_goal_generic_special_forces
+        prerequisite = { focus = KYI_drone_technologies }
+        x = 83
+        y = 5
+        cost = 10
+        completion_reward = {
+            army_experience = 40
+            add_tech_bonus = { bonus = 1.0 uses = 1 category = infantry_weapons }
+        }
+    }
+
+    focus = {
+        id = KYI_cyber_defense
+        icon = GFX_goal_generic_intelligence_exchange
+        prerequisite = { focus = KYI_drone_technologies }
+        x = 87
+        y = 5
+        cost = 12
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.8 uses = 2 category = electronics }
+        }
+    }
+
+    focus = {
+        id = KYI_domestic_missile_program
+        icon = GFX_goal_generic_secret_weapon
+        prerequisite = { focus = KYI_drone_technologies }
+        x = 85
+        y = 5
+        cost = 15
+        completion_reward = {
+            add_tech_bonus = { bonus = 1.0 uses = 1 category = rocketry }
+        }
+    }
+
+    focus = {
+        id = KYI_ai_military_research
+        icon = GFX_goal_tfv_modernize_tactics
+        prerequisite = { focus = KYI_cyber_defense }
+        x = 87
+        y = 6
+        cost = 16
+        completion_reward = {
+            army_experience = 70
+            add_tech_bonus = { bonus = 1.0 uses = 1 category = computing_tech }
+        }
+    }
+
+    focus = {
+        id = KYI_modern_armor_program
+        icon = GFX_goal_generic_army_tanks
+        prerequisite = { focus = KYI_ai_military_research }
+        x = 89
+        y = 7
+        cost = 15
+        completion_reward = {
+            add_tech_bonus = { bonus = 0.75 uses = 1 category = armor }
+        }
+    }
+
+    focus = {
+        id = KYI_quantum_computing
+        icon = GFX_goal_generic_scientific_exchange
+        prerequisite = { focus = KYI_ai_military_research }
+        x = 85
+        y = 7
+        cost = 18
+        completion_reward = {
+            add_research_slot = 1
+            add_tech_bonus = { bonus = 0.6 uses = 2 category = electronics }
+        }
+    }
+
+    focus = {
+        id = KYI_future_warfare
+        icon = GFX_goal_generic_major_war
+        prerequisite = { focus = KYI_quantum_computing }
+        x = 85
+        y = 8
+        cost = 20
+        completion_reward = {
+            add_war_support = 0.12
+            custom_effect_tooltip = "Україна виходить на передові технології ведення війни."
+        }
+    }
+
+# =====================================================
+# 6. ВІЙНА ЗА ОБ'ЄДНАННЯ (x: 40-50, y: 10+)
+# =====================================================
+    focus = {
+        id = KYI_prepare_counteroffensive
+        icon = GFX_goal_generic_major_war
+        prerequisite = { focus = KYI_national_mobilization_act focus = KYI_special_forces_sso }
+        x = 45
+        y = 9
+        cost = 15
+        completion_reward = {
+            add_war_support = 0.12
+            army_experience = 70
+        }
+    }
+
+    focus = {
+        id = KYI_sole_legitimate_government
+        icon = GFX_goal_generic_national_unity
+        prerequisite = { focus = KYI_prepare_counteroffensive }
+        x = 45
+        y = 10
+        cost = 10
+        completion_reward = {
+            add_war_support = 0.10
+            add_political_power = 70
+        }
+    }
+
+    focus = {
+        id = KYI_claim_the_west
+        icon = GFX_goal_generic_demand_territory
+        prerequisite = { focus = KYI_sole_legitimate_government }
+        x = 41
+        y = 11
+        cost = 10
+        completion_reward = {
+            191 = { add_core_of = ROOT }
+            190 = { add_core_of = ROOT }
+        }
+    }
+
+    focus = {
+        id = KYI_claim_the_south
+        icon = GFX_goal_generic_demand_territory
+        prerequisite = { focus = KYI_sole_legitimate_government }
+        x = 45
+        y = 11
+        cost = 10
+        completion_reward = {
+            192 = { add_core_of = ROOT }
+            137 = { add_core_of = ROOT }
+        }
+    }
+
+    focus = {
+        id = KYI_claim_the_east
+        icon = GFX_goal_generic_demand_territory
+        prerequisite = { focus = KYI_sole_legitimate_government }
+        x = 49
+        y = 11
+        cost = 7
+        completion_reward = {
+            221 = { add_core_of = ROOT }
+            227 = { add_core_of = ROOT }
+        }
+    }
+
+    focus = {
+        id = KYI_declare_unification_war
+        icon = GFX_goal_generic_major_war
+        x = 45
+        y = 12
+        cost = 7
+        
+        prerequisite = { focus = KYI_claim_the_west }
+        prerequisite = { focus = KYI_claim_the_south }
+        prerequisite = { focus = KYI_claim_the_east }
+
+        completion_reward = {
+            if = { 
+                limit = { country_exists = UKH } 
+                create_wargoal = { type = annex_everything target = UKH }
+                declare_war_on = { target = UKH type = annex_everything }
+            }
+            if = { 
+                limit = { country_exists = UDN } 
+                create_wargoal = { type = annex_everything target = UDN }
+                declare_war_on = { target = UDN type = annex_everything }
+            }
+            if = { 
+                limit = { country_exists = ODE } 
+                create_wargoal = { type = annex_everything target = ODE }
+                declare_war_on = { target = ODE type = annex_everything }
+            }
+        }
+    }
+
+    focus = {
+        id = KYI_integrate_liberated_lands
+        icon = GFX_goal_generic_position_armies
+        prerequisite = { focus = KYI_declare_unification_war }
+        x = 45
+        y = 13
+        cost = 10
+        completion_reward = {
+            add_stability = 0.10
+            add_political_power = 100
+        }
+    }
+
+    focus = {
+        id = KYI_rebuild_the_ruins
+        icon = GFX_goal_generic_construct_civilian
+        prerequisite = { focus = KYI_integrate_liberated_lands }
+        x = 45
+        y = 14
+        cost = 10
+        completion_reward = {
+            add_stability = 0.10
+            custom_effect_tooltip = "Початок масштабної відбудови всієї країни."
+        }
+    }
+
+    focus = {
+        id = KYI_united_ukraine
+        icon = GFX_goal_generic_national_unity
+        prerequisite = { focus = KYI_rebuild_the_ruins }
+        x = 45
+        y = 15
+        cost = 10
+        completion_reward = {
+            add_stability = 0.25
+            add_war_support = 0.25
+            add_political_power = 300
+            custom_effect_tooltip = "Київ відновив контроль над усією територією України."
+        }
+    }
+}

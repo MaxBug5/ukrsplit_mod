@@ -1,0 +1,29 @@
+﻿# 1. Встановлюємо правлячу партію (Нейтралітет)
+set_politics = {
+    ruling_party = neutrality
+    last_election = "1936.1.1"
+    election_frequency = 48
+    elections_allowed = no
+}
+
+# 2. Даємо цій партії абсолютну більшість
+set_popularities = {
+    neutrality = 90
+    communism = 5
+    democratic = 3
+    fascism = 2
+}
+
+# 3. Президент Донецька
+create_country_leader = {
+    name = "Клим Ворошилов"
+    desc = "POLITICS_LEADER_DESC"
+    picture = "portrait_udn_leader.dds"
+    expire = "1965.1.1"
+    ideology = despotism
+    traits = {
+        dictator
+    }
+}
+
+

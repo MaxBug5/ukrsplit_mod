@@ -1,0 +1,5 @@
+KYI = "countries/Kyiv.txt"
+UKH = "countries/Kharkiv.txt"
+UDN = "countries/Donetsk.txt"
+ODE = "countries/Odesa.txt"
+UCR = "countries/Crimea.txt"

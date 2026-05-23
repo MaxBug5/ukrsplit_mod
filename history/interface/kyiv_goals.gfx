@@ -1,0 +1,35 @@
+﻿spriteTypes = {	
+
+	#### Кастомні іконки фокусів для Києва ####
+
+	SpriteType = {
+		name = "GFX_focus_steel"
+		texturefile = "gfx/interface/goals/focus_steel.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_goal_KYI_five_year_plan"
+		texturefile = "gfx/interface/goals/goal_SOV_five_year_plan.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_goal_KYI_military_industry"
+		texturefile = "gfx/interface/goals/goal_SOV_military_industry.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_goal_KYI_academy_of_sciences"
+		texturefile = "gfx/interface/goals/goal_SOV_academy_of_sciences.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_goal_KYI_military_reforms"
+		texturefile = "gfx/interface/goals/goal_SOV_military_reforms.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_goal_KYI_strike_at_the_democrats"
+		texturefile = "gfx/interface/goals/goal_SOV_strike_at_the_democrats.dds"
+	}
+
+}

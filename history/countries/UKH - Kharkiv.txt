@@ -1,0 +1,80 @@
+﻿# =====================================================
+# СТАРТОВА ПОЛІТИКА ТА ІДЕОЛОГІЯ
+# =====================================================
+
+# 1. Встановлюємо правлячу партію (Нейтралітет)
+set_politics = {
+    ruling_party = neutrality
+    last_election = "1936.1.1"
+    election_frequency = 48
+    elections_allowed = no
+}
+
+# 2. Даємо цій партії абсолютну більшість
+set_popularities = {
+    neutrality = 90
+    communism = 5
+    democratic = 3
+    fascism = 2
+}
+
+# 3. Президент Харкова
+create_country_leader = {
+    name = "Михайло Хвильовий"
+    desc = "POLITICS_LEADER_DESC"
+    picture = "portrait_ukh_leader.dds"
+    expire = "1965.1.1"
+    ideology = despotism
+    traits = {
+        dictator
+    }
+}
+
+# =====================================================
+# НАЦІОНАЛЬНІ ДУХИ ТА ПРАПОРИ
+# =====================================================
+
+
+
+# Стартовий прапор для перевірки фокусів
+set_country_flag = UKH_tank_focus
+
+# =====================================================
+# СТАРТОВІ ТЕХНОЛОГІЇ (АНАЛОГ СРСР 1936)
+# =====================================================
+
+set_research_slots = 2
+
+set_technology = {
+    # Піхота, підтримка та артилерія (Суворо за базою)
+    infantry_weapons = 1
+    support_weapons1 = 1
+    gw_artillery = 1
+    interwar_artillery = 1
+    motorization = 1
+
+    # Бронетехніка / Танкові шасси (No Step Back стандарт)
+    interwar_tank_chassis = 1
+    basic_light_tank_chassis = 1
+    basic_medium_tank_chassis = 1
+    basic_heavy_tank_chassis = 1
+    
+    # Промисловість та Електроніка (Суворо за базою)
+    basic_machine_tools = 1
+    improved_machine_tools = 1
+    construction1 = 1
+    concentrated_industry1 = 1
+    electronic_mechanical_engineering = 1
+    
+    # Базова електроніка та видобуток
+    radio = 1
+    excavation1 = 1
+
+    # Стартова авіація та флот (як у СРСР)
+    early_fighter = 1
+    early_bomber = 1
+    tactical_bomber1 = 1
+    early_submarine = 1
+    early_destroyer = 1
+    transport = 1
+}
